@@ -1,0 +1,42 @@
+const range = document.getElementById('comparison-range');
+const afterContainer = document.getElementById('after-container');
+const fileInput = document.getElementById('file-input');
+const canvas = document.getElementById('canvas-after');
+const ctx = canvas.getContext('2d');
+
+// 1. Efecto Slider
+range.addEventListener('input', (e) => {
+    afterContainer.style.width = `${e.target.value}%`;
+});
+
+// 2. Procesamiento de Imagen
+fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    const imgBefore = document.getElementById('img-before');
+    imgBefore.src = URL.createObjectURL(file);
+
+    document.getElementById('loader').classList.remove('hidden');
+    
+    imgBefore.onload = async () => {
+        const net = await bodyPix.load();
+        const segmentation = await net.segmentPerson(imgBefore);
+        
+        canvas.width = imgBefore.naturalWidth;
+        canvas.height = imgBefore.naturalHeight;
+        
+        ctx.drawImage(imgBefore, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const pixel = imageData.data;
+
+        for (let i = 0; i < segmentation.data.length; i++) {
+            if (segmentation.data[i] === 0) {
+                pixel[i * 4 + 3] = 0; // Transparencia total al fondo
+            }
+        }
+        
+        ctx.putImageData(imageData, 0, 0);
+        document.getElementById('upload-section').classList.add('hidden');
+        document.getElementById('editor-section').classList.remove('hidden');
+        document.getElementById('loader').classList.add('hidden');
+    };
+});

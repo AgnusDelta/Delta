@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroConvert | Pro Image Tool</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">RETRO_CONVERT</h1>
+    </header>
+
+    <main class="container">
+        <section id="upload-section" class="card">
+            <div class="drop-zone" id="drop-zone">
+                <p>Arrastra tu JPEG aquí</p>
+                <input type="file" id="file-input" accept="image/jpeg" hidden>
+                <button class="btn-retro" onclick="document.getElementById('file-input').click()">SELECCIONAR</button>
+            </div>
+        </section>
+
+        <section id="editor-section" class="card hidden">
+            <div class="comparison-slider" id="slider-container">
+                <div class="image-before">
+                    <img id="img-before" src="" alt="Original">
+                </div>
+                <div class="image-after" id="after-container">
+                    <canvas id="canvas-after"></canvas>
+                </div>
+                <input type="range" min="0" max="100" value="50" class="slider" id="comparison-range">
+            </div>
+            
+            <div class="controls">
+                <button id="download-btn" class="btn-retro success">DESCARGAR PNG</button>
+                <button onclick="location.reload()" class="btn-retro alt">NUEVA IMAGEN</button>
+            </div>
+        </section>
+        
+        <div id="loader" class="hidden">Procesando con IA...</div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix"></script>
+    <script src="assets/jv/script.js"></script>
+</body>
+</html>

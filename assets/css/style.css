@@ -1,0 +1,74 @@
+:root {
+    --cream: #Fdf6e3;
+    --terracota: #E38630;
+    --mustard: #D4A017;
+    --dark: #3d2b1f;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    border: 3px solid var(--dark);
+    box-shadow: 8px 8px 0px var(--terracota);
+    width: 90vw;
+    max-width: 800px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Estilo del Slider tipo Squoosh */
+.comparison-slider {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border: 2px solid var(--dark);
+}
+
+.image-before, .image-after {
+    position: absolute;
+    top: 0; width: 100%; height: 100%;
+}
+
+.image-after {
+    width: 50%; /* Controlado por JS */
+    border-right: 3px solid var(--mustard);
+    overflow: hidden;
+    background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIElEQVQYV2Nk+M/AwMDEwMTAwNDAwMCkA8S4A8SA0wAAIf8FByByByMAAAAASUVORK5CYII='); /* Fondo transparencia */
+}
+
+#canvas-after, #img-before {
+    width: 800px; /* Mantener proporción */
+    height: 400px;
+    object-fit: contain;
+}
+
+.slider {
+    position: absolute;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    top: 50%;
+    z-index: 10;
+}
+
+.btn-retro {
+    background: var(--mustard);
+    border: 2px solid var(--dark);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 4px 4px 0px var(--dark);
+}
+
+.hidden { display: none; }
