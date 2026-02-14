@@ -3,41 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RetroConvert | Pro Image Tool</title>
+    <title>NEURAL_EXTRACTOR // Cyberpunk Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <h1 class="logo">RETRO_CONVERT</h1>
+    <div class="scanline"></div> <header>
+        <h1 class="glitch" data-text="NEURAL_EXTRACTOR">NEURAL_EXTRACTOR</h1>
+        <p class="subtitle">> SISTEMA DE EXTRACCIÓN DE RED NEURONAL_</p>
     </header>
 
-    <main class="container">
-        <section id="upload-section" class="card">
+    <main class="console-container">
+        <section id="upload-section" class="terminal-card">
+            <div class="status-bar">STATUS: ESPERANDO_ARCHIVO...</div>
             <div class="drop-zone" id="drop-zone">
-                <p>Arrastra tu JPEG aquí</p>
                 <input type="file" id="file-input" accept="image/jpeg" hidden>
-                <button class="btn-retro" onclick="document.getElementById('file-input').click()">SELECCIONAR</button>
+                <div class="upload-content">
+                    <p class="blink"> [ ARRASTRAR_JPEG ] </p>
+                    <button class="btn-cyber" onclick="document.getElementById('file-input').click()">EJECUTAR_UPLOAD</button>
+                </div>
             </div>
         </section>
 
-        <section id="editor-section" class="card hidden">
-            <div class="comparison-slider" id="slider-container">
-                <div class="image-before">
-                    <img id="img-before" src="" alt="Original">
-                </div>
-                <div class="image-after" id="after-container">
-                    <canvas id="canvas-after"></canvas>
-                </div>
-                <input type="range" min="0" max="100" value="50" class="slider" id="comparison-range">
+        <section id="loading-section" class="terminal-card hidden">
+            <div class="status-bar">STATUS: PROCESANDO_PIXELES...</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
             </div>
-            
-            <div class="controls">
-                <button id="download-btn" class="btn-retro success">DESCARGAR PNG</button>
-                <button onclick="location.reload()" class="btn-retro alt">NUEVA IMAGEN</button>
+            <p id="loading-text">DECODIFICANDO ESTRUCTURA NEURAL...</p>
+        </section>
+
+        <section id="result-section" class="terminal-card hidden">
+            <div class="status-bar">STATUS: EXTRACCIÓN_COMPLETA</div>
+            <div class="display-grid">
+                <div class="view">
+                    <label>ORIGINAL_INPUT</label>
+                    <img id="img-orig" src="" alt="Original">
+                </div>
+                <div class="view">
+                    <label>NEURAL_OUTPUT</label>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-result"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="download-btn" class="btn-cyber success">DESCARGAR_RESULTADO.PNG</button>
+                <button onclick="location.reload()" class="btn-cyber abort">ABORTAR_Y_REINICIAR</button>
             </div>
         </section>
-        
-        <div id="loader" class="hidden">Procesando con IA...</div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
